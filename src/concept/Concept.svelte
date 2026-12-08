@@ -101,7 +101,8 @@
           <strong>{profile.name}</strong><br />
           {#each local.contact.address as line}{line}<br />{/each}
           <a href="tel:{local.contact.phone.replaceAll(' ', '')}">{local.contact.phone}</a><br />
-          <a href="mailto:{local.contact.email}">{local.contact.email}</a>
+          <a href="mailto:{local.contact.email}">{local.contact.email}</a><br />
+          <a href="https://www.marino.cv">https://www.marino.cv</a>
         </p>
         <p>
           {#each local.recipient as line, i}{#if i}<br />{/if}{line}{/each}
@@ -138,8 +139,7 @@
     <h1>{profile.name}</h1>
     <p class="role">{profile.title[lang]}</p>
     <p class="where">
-      {profile.location[lang]}{#if local}
-        · <a href="mailto:{local.contact.email}">{local.contact.email}</a> · <a href="tel:{local.contact.phone.replaceAll(' ', '')}">{local.contact.phone}</a>{/if}
+      {profile.location[lang]}{#if local}{' · '}<a href="mailto:{local.contact.email}">{local.contact.email}</a> · <a href="tel:{local.contact.phone.replaceAll(' ', '')}">{local.contact.phone}</a> · <a href="https://www.marino.cv">https://www.marino.cv</a>{/if}
     </p>
     <p class="summary">{profile.summary[lang]}</p>
     <dl class="toolchain">
