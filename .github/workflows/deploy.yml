@@ -34,7 +34,7 @@ jobs:
         env:
           PUPPETEER_SKIP_DOWNLOAD: 'true'
       - name: Build
-        run: mkdir -p dist && node scripts/concept-single.mjs dist/index.html && cp CNAME dist/
+        run: mkdir -p dist && node scripts/concept-single.mjs dist/index.html && cp CNAME public/favicon.ico dist/
       - name: Setup Pages
         uses: actions/configure-pages@v6
       - name: Upload artifact
