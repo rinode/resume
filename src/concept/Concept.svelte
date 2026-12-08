@@ -93,7 +93,6 @@
   {#if local && letter}
     <article class="card letter">
       <div class="head">
-        <span>INPUT</span>
         <span>MOTIVATIEBRIEF</span>
       </div>
       <div class="address">
@@ -121,9 +120,8 @@
   {/if}
   <header bind:this={header} class="card title-block">
     <div class="head">
-      <span>OUTPUT</span>
+      <span>CURRICULUM VITAE</span>
       <span>
-        CURRICULUM VITAE
         <span class="lang">
           {#each LANGS as code}
             <button class:active={lang === code} aria-pressed={lang === code} on:click={() => setLang(code)}>{LOCALES[code]}</button>
