@@ -128,10 +128,6 @@
 <div class="pipe" style="height: {height}px">
   <svg {width} {height} viewBox="0 0 {width} {height}" aria-hidden="true">
     <defs>
-      <filter id="{id}-goo" filterUnits="userSpaceOnUse" x="0" y="0" {width} {height}>
-        <feGaussianBlur stdDeviation="3" />
-        <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 14 -6" />
-      </filter>
       <linearGradient id="{id}-fill" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={height}>
         {#each stops as [offset, on]}<stop {offset} stop-color={on ? '#fff' : '#000'} />{/each}
       </linearGradient>
@@ -139,12 +135,12 @@
         <rect {width} {height} fill="url(#{id}-fill)" />
       </mask>
     </defs>
-    <g mask="url(#{id}-fade)">
-      <g class="wall" filter="url(#{id}-goo)">
+    <g mask={top === 'fade' || bottom === 'fade' ? `url(#${id}-fade)` : undefined}>
+      <g class="wall">
         <path d={pipe.d} />
         {#each all as pl}<circle cx={pl.x} cy={pl.y} r="16" />{/each}
       </g>
-      <g class="bore" filter="url(#{id}-goo)">
+      <g class="bore">
         <path d={pipe.d} />
         {#each all as pl}<circle cx={pl.x} cy={pl.y} r="13.5" />{/each}
       </g>
